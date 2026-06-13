@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your daily spending, visualize expenses by category, and manage your budget with this beautiful expense tracker." />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__logo">
+        <span class="header__icon">💰</span>
+        <h1 class="header__title">BudgetLens</h1>
+      </div>
+      <p class="header__subtitle">Track &amp; visualize your daily spending</p>
+    </header>
+
+    <!-- Balance Card -->
+    <section class="card balance-card" id="balance-section">
+      <p class="balance__label">Total Spent</p>
+      <p class="balance__amount" id="balance-amount">$0.00</p>
+
+      <div class="balance__limit-row">
+        <label class="balance__limit-label" for="spending-limit">Spending Limit $</label>
+        <input
+          type="number"
+          id="spending-limit"
+          class="balance__limit-input"
+          placeholder="500"
+          min="0"
+          step="1"
+        />
+      </div>
+      <p class="balance__warning" id="limit-warning">
+        ⚠️ You've exceeded your spending limit!
+      </p>
+
+      <!-- Category stat chips -->
+      <div class="stats-row">
+        <div class="stat-chip stat-chip--food">
+          <p class="stat-chip__label">🍔 Food</p>
+          <p class="stat-chip__value" id="stat-food">$0</p>
+        </div>
+        <div class="stat-chip stat-chip--transport">
+          <p class="stat-chip__label">🚗 Transport</p>
+          <p class="stat-chip__value" id="stat-transport">$0</p>
+        </div>
+        <div class="stat-chip stat-chip--fun">
+          <p class="stat-chip__label">🎮 Fun</p>
+          <p class="stat-chip__value" id="stat-fun">$0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-column grid -->
+    <div class="main-grid">
+
+      <!-- Add Transaction Form -->
+      <section class="card form-card">
+        <div class="card__header">
+          <h2 class="card__title">
+            <span class="card__title-icon">✏️</span> Add Expense
+          </h2>
+        </div>
+        <form class="form" id="expense-form" novalidate>
+          <div class="form__group">
+            <label class="form__label" for="item-name">Item Name</label>
+            <input
+              type="text"
+              id="item-name"
+              class="form__input"
+              placeholder="e.g. Coffee, Bus ticket…"
+              autocomplete="off"
+              maxlength="60"
+            />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="item-amount">Amount ($)</label>
+            <input
+              type="number"
+              id="item-amount"
+              class="form__input"
+              placeholder="0.00"
+              min="0.01"
+              step="0.01"
+            />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="item-category">Category</label>
+            <select id="item-category" class="form__select">
+              <option value="">Select a category</option>
+              <option value="food">🍔 Food</option>
+              <option value="transport">🚗 Transport</option>
+              <option value="fun">🎮 Fun</option>
+            </select>
+          </div>
+          <button type="submit" class="form__btn" id="add-btn">
+            Add Transaction
+          </button>
+        </form>
+      </section>
+
+      <!-- Pie Chart -->
+      <section class="card chart-card">
+        <div class="card__header">
+          <h2 class="card__title">
+            <span class="card__title-icon">📊</span> Spending Breakdown
+          </h2>
+        </div>
+        <div class="chart-wrapper" id="chart-wrapper">
+          <div class="chart-empty" id="chart-empty">
+            <span class="chart-empty__icon">📊</span>
+            Add some expenses to see your chart
+          </div>
+          <canvas id="expense-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Transactions List -->
+      <section class="card transactions-card">
+        <div class="card__header">
+          <h2 class="card__title">
+            <span class="card__title-icon">📋</span> Transactions
+          </h2>
+          <div class="transactions__controls">
+            <div class="tabs" id="sort-tabs">
+              <button type="button" class="tabs__btn active" data-sort="date">Recent</button>
+              <button type="button" class="tabs__btn" data-sort="amount">Amount</button>
+              <button type="button" class="tabs__btn" data-sort="category">Category</button>
+            </div>
+          </div>
+        </div>
+        <ul class="transactions__list" id="transactions-list">
+          <li class="transaction-empty" id="tx-empty">
+            <span class="transaction-empty__icon">🧾</span>
+            No transactions yet — add one above!
+          </li>
+        </ul>
+      </section>
+
+      <!-- Monthly Summary -->
+      <section class="card summary-card">
+        <div class="card__header">
+          <h2 class="card__title">
+            <span class="card__title-icon">📅</span> Monthly Summary
+          </h2>
+        </div>
+        <div class="summary-grid" id="summary-grid">
+          <p class="summary-empty" id="summary-empty">
+            Monthly summaries will appear here as you add transactions.
+          </p>
+        </div>
+      </section>
+
+    </div><!-- /.main-grid -->
+  </div><!-- /.app -->
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
